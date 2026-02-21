@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIGHT ROUTE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* ===== Progress Tracker Styling ===== */
+
+.progress-card{
+margin-top:30px;
+padding:25px;
+background:rgba(255,255,255,0.05);
+border-radius:15px;
+backdrop-filter: blur(10px);
+animation: fadeIn 0.8s ease-in-out;
+}
+
+.progress-bar-container{
+width:100%;
+height:20px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#007bff,#00c6ff);
+transition:width 0.6s ease-in-out;
+}
+
+.progress-text{
+font-weight:600;
+margin-bottom:10px;
+}
+
+.progress-btn{
+padding:8px 16px;
+border:none;
+border-radius:8px;
+background:#007bff;
+color:white;
+cursor:pointer;
+transition:all 0.3s ease;
+}
+
+.progress-btn:hover{
+transform:scale(1.05);
+background:#0056b3;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>BRIGHT ROUTE</h2>
+        <a href="#">Dashboard</a>
+        <a href="#">Explore</a>
+        <a href="#">Progress</a>
+        <a href="#">Settings</a>
+    </div>
+
+    <div class="main">
+
+        <!-- ===== ROADMAP CARD ===== -->
+        <div class="card">
+            <h2>Create Your Tech Path</h2>
+            <div class="subtitle">Choose your interests</div>
+
+            <select id="interest">
+                <option>AI</option>
+                <option>Robotics</option>
+                <option>UI/UX</option>
+                <option>Space Tech</option>
+                <option>Gaming</option>
+            </select>
+
+            <button onclick="generateRoadmap()">Generate Route</button>
+
+            <div class="roadmap" id="roadmapOutput"></div>
+        </div>
+
+        <!-- ===== PROGRESS TRACKER CARD ===== -->
+        <div class="progress-card">
+            <h3>Your Learning Progress</h3>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="progress-text" id="progressText">0% Completed</div>
+
+            <button class="progress-btn" onclick="markComplete()">Mark Step Complete</button>
+            <button class="progress-btn" onclick="resetProgress()" style="background:#ff4d4d;">Reset</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ================= ROADMAP FUNCTION ================= */
+
+function generateRoadmap(){
+
+const interest=document.getElementById("interest").value;
+const output=document.getElementById("roadmapOutput");
+
+let intro="";
+let steps=[];
+
+if(interest==="AI"){
+intro="Artificial Intelligence is transforming industries worldwide. This path builds programming, machine learning, and deployment skills.";
+steps=[
+{title:"Master Python",desc:"Learn core programming and data structures."},
+{title:"Study Machine Learning",desc:"Understand models and real datasets."},
+{title:"Build AI Project",desc:"Create chatbot or prediction system."},
+{title:"Deploy & Compete",desc:"Launch project and join hackathons."}
+];
+}
+
+if(interest==="Robotics"){
+intro="Robotics combines electronics and programming to build intelligent machines.";
+steps=[
+{title:"Electronics Basics",desc:"Understand circuits and sensors."},
+{title:"Work with Arduino",desc:"Program hardware systems."},
+{title:"Build a Robot",desc:"Create working prototype."},
+{title:"Showcase Project",desc:"Present your innovation."}
+];
+}
+
+if(interest==="UI/UX"){
+intro="UI/UX design creates beautiful and intuitive digital experiences.";
+steps=[
+{title:"Learn Design Basics",desc:"Typography and layout systems."},
+{title:"Master Figma",desc:"Create interactive prototypes."},
+{title:"Redesign App",desc:"Improve usability."},
+{title:"Build Portfolio",desc:"Showcase your designs."}
+];
+}
+
+if(interest==="Space Tech"){
+intro="Space Technology focuses on aerospace innovation and physics fundamentals.";
+steps=[
+{title:"Strengthen Physics",desc:"Master mechanics and math."},
+{title:"Study Rockets",desc:"Learn propulsion basics."},
+{title:"Build Simulations",desc:"Create aerospace models."},
+{title:"Join Research Clubs",desc:"Engage in space communities."}
+];
+}
+
+if(interest==="Gaming"){
+intro="Game development merges storytelling, creativity and programming.";
+steps=[
+{title:"Learn Game Logic",desc:"Understand coding fundamentals."},
+{title:"Use Game Engines",desc:"Build 2D or 3D games."},
+{title:"Create Demo",desc:"Develop playable project."},
+{title:"Publish & Improve",desc:"Refine with feedback."}
+];
+}
+
+output.innerHTML = `<div class="route-intro">${intro}</div>`;
+
+steps.forEach((step,index)=>{
+output.innerHTML+=`
+<div class="step" style="animation-delay:${index*0.2}s">
+<h4>${step.title}</h4>
+<p>${step.desc}</p>
+</div>
+`;
+});
+
+}
+
+/* ================= PROGRESS TRACKER ================= */
+
+let progress = localStorage.getItem("progress") || 0;
+progress = parseInt(progress);
+
+updateProgress();
+
+function markComplete(){
+if(progress < 100){
+progress += 10;
+localStorage.setItem("progress", progress);
+updateProgress();
+}
+}
+
+function resetProgress(){
+progress = 0;
+localStorage.setItem("progress", progress);
+updateProgress();
+}
+
+function updateProgress(){
+document.getElementById("progressBar").style.width = progress + "%";
+document.getElementById("progressText").innerText = progress + "% Completed";
+}
+
+</script src="script.js"></script>
+</body>
+</html>
